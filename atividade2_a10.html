@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minicalculadora - Layout</title>
+    <style>
+        body { font-family: Arial, sans-serif; display: flex; justify-content: center; padding-top: 50px; }
+        .calculadora {
+            border: 2px solid #333;
+            border-radius: 10px;
+            padding: 20px;
+            width: 250px;
+            background-color: #f4f4f4;
+            box-shadow: 5px 5px 15px rgba(0,0,0,0.2);
+        }
+        .visor {
+            width: 100%;
+            height: 40px;
+            margin-bottom: 10px;
+            text-align: right;
+            font-size: 1.2rem;
+            padding: 5px;
+            box-sizing: border-box;
+        }
+        .teclado {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        button {
+            padding: 15px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            background-color: #fff;
+        }
+        button:hover { background-color: #e0e0e0; }
+        .operacao { background-color: #ff9500; color: white; border: none; }
+        .operacao:hover { background-color: #e68600; }
+    </style>
+</head>
+<body>
+
+    <div class="calculadora">
+        <input type="text" class="visor" placeholder="0" readonly>
+        
+        <div class="teclado">
+            <button onclick="avisarOperacao('7')">7</button>
+            <button onclick="avisarOperacao('8')">8</button>
+            <button onclick="avisarOperacao('9')">9</button>
+            <button class="operacao" onclick="avisarOperacao('Divisão')">/</button>
+
+            <button onclick="avisarOperacao('4')">4</button>
+            <button onclick="avisarOperacao('5')">5</button>
+            <button onclick="avisarOperacao('6')">6</button>
+            <button class="operacao" onclick="avisarOperacao('Multiplicação')">*</button>
+
+            <button onclick="avisarOperacao('1')">1</button>
+            <button onclick="avisarOperacao('2')">2</button>
+            <button onclick="avisarOperacao('3')">3</button>
+            <button class="operacao" onclick="avisarOperacao('Subtração')">-</button>
+
+            <button onclick="avisarOperacao('0')">0</button>
+            <button onclick="avisarOperacao('Limpar')">C</button>
+            <button class="operacao" onclick="avisarOperacao('Igual')">=</button>
+            <button class="operacao" onclick="avisarOperacao('Soma')">+</button>
+        </div>
+    </div>
+
+    <script>
+        function avisarOperacao(valor) {
+            alert("Você clicou no botão: " + valor);
+        }
+    </script>
+
+</body>
+</html>
